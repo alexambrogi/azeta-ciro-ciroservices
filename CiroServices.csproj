@@ -1,0 +1,38 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Worker">
+
+	<PropertyGroup>
+		<TargetFramework>net10.0-windows8.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<UserSecretsId>dotnet-CiroServices-e126b4b3-8a60-48bc-99ae-b66d32cd259c</UserSecretsId>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Syncfusion.XlsIO.Net.Core" Version="33.2.4" />
+		<PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.7" />
+		<PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="10.0.7" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\..\Common\Helper\Helper.csproj" />
+		<ProjectReference Include="..\..\..\Common\Instance\DatabasePostgre\DatabasePostgre.csproj" />
+		<ProjectReference Include="..\..\..\SisterBot\SisterBot.CRUD.Models\SisterBot.CRUD.Models.csproj" />
+		<ProjectReference Include="..\..\..\SisterBot\SisterBot.CRUD.Repository.Sql\SisterBot.CRUD.Repository.Sql.csproj" />
+		<ProjectReference Include="..\..\..\SisterBot\SisterBot.CRUD.Repository\SisterBot.CRUD.Repository.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Compile Update="SqlResource.Designer.cs">
+			<DependentUpon>SqlResource.resx</DependentUpon>
+			<DesignTime>True</DesignTime>
+			<AutoGen>True</AutoGen>
+		</Compile>
+	</ItemGroup>
+
+	<ItemGroup>
+		<EmbeddedResource Update="SqlResource.resx">
+			<LastGenOutput>SqlResource.Designer.cs</LastGenOutput>
+			<Generator>ResXFileCodeGenerator</Generator>
+		</EmbeddedResource>
+	</ItemGroup>
+</Project>
